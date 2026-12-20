@@ -2,6 +2,8 @@
 
 想给论文整理参考文献，或者在手机和电脑之间传文件？输入用途或软件名，就能找到相关工具，查看简介、许可说明、官网和源码。
 
+[在线打开软件目录](https://l-puchi.github.io/OpenSource-Hub/) · [收录指南](CONTRIBUTING.md) · [反馈问题](https://github.com/L-puchi/OpenSource-Hub/issues)
+
 ![OpenSource Hub 桌面端预览](docs/screenshots/preview-desktop.png)
 
 ## 功能
@@ -13,7 +15,7 @@
 - 搜索结果中的关键词高亮
 - 每张软件卡片提供「官网」和「源码」两个链接，在新标签页打开
 - 支持浅色和深色两种主题，可查看[手机端预览](docs/screenshots/preview-mobile.png)
-- 搜索关键词和分类会保存在地址栏里，刷新后能继续浏览。在线部署后可以直接分享筛选网址
+- 搜索关键词和分类会保存在地址栏里，刷新后能继续浏览。复制在线页面的网址，就能分享当前筛选结果
 
 ## 快速开始
 
@@ -117,6 +119,8 @@ node scripts/check-links.js   # 联网检查所有官网和源码链接（需要
 | 成员 C | 软件信息格式设计、数据汇总、卡片动态生成、官网 / 源码链接、项目 README 与数据 / 链接校验脚本 |
 
 ## 许可说明
+
+本项目的原创代码采用 [MIT 许可证](LICENSE)。目录收录的软件各自适用其项目许可，第三方名称、商标和标识不在本项目的许可范围内。
 
 - [Visual Studio Code](https://code.visualstudio.com/docs/supporting/faq) 的 MIT 许可对应 Code - OSS 源码，微软发行版使用单独的产品许可。
 - [Audacity 的许可文件](https://github.com/audacity/audacity/blob/master/LICENSE.txt) 区分了整体发行版的 GPLv3 和部分源文件的许可。
