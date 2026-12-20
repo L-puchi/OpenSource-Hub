@@ -29,7 +29,7 @@
     <section class="hero" aria-labelledby="pageTitle">
       <div class="intro">
         <h1 id="pageTitle">开源软件导航</h1>
-        <p>按用途找软件，查看官网、源码和许可说明。</p>
+        <p>按用途找软件，查看源码和许可说明。</p>
         <!-- 搜索逻辑接入后，移除输入框和分类栏的 disabled。 -->
         <search>
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -77,8 +77,10 @@
       <p class="software-description"></p>
       <div class="card-footer">
         <span class="software-license"></span>
-        <a class="website">官网 <span aria-hidden="true">↗</span></a>
-        <a class="repository">源码 <span aria-hidden="true">↗</span></a>
+        <div class="card-links">
+          <a class="website">官网 <span aria-hidden="true">↗</span></a>
+          <a class="repository">源码 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </li>
   </template>
