@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenSource Hub · 开源软件导航</title>
   <link rel="icon" href="assets/box.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,14 +15,34 @@
       <img src="assets/box.svg" width="36" height="36" alt="">
       OpenSource Hub
     </a>
-    <nav aria-label="项目链接">
-      <a href="https://github.com/L-puchi/OpenSource-Hub/blob/main/CONTRIBUTING.md">收录指南</a>
-      <a class="repo-link" href="https://github.com/L-puchi/OpenSource-Hub" aria-label="GitHub 项目仓库">
+    <nav aria-label="项目链接与外观">
+      <a title="收录指南" href="https://github.com/L-puchi/OpenSource-Hub/blob/main/CONTRIBUTING.md" aria-label="收录指南">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+        </svg>
+        <span>收录指南</span>
+      </a>
+      <a class="repo-link" title="GitHub 项目仓库" href="https://github.com/L-puchi/OpenSource-Hub" aria-label="GitHub 项目仓库">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.16c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
         </svg>
         <span>GitHub</span>
       </a>
+      <fieldset class="theme-switch" aria-label="页面配色">
+        <label title="浅色模式">
+          <input type="radio" name="theme" value="light" aria-label="浅色模式">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/>
+          </svg>
+        </label>
+        <label title="深色模式">
+          <input type="radio" name="theme" value="dark" aria-label="深色模式">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/>
+          </svg>
+        </label>
+      </fieldset>
     </nav>
   </header>
 
@@ -38,7 +59,9 @@
           <input id="searchInput" type="search" aria-label="搜索软件" placeholder="搜索软件名称或用途" disabled>
         </search>
       </div>
-      <img class="computer" src="assets/desktop.svg" width="432" height="240" alt="">
+      <div class="scene" aria-hidden="true">
+        <img src="assets/desktop.svg" width="432" height="240" alt="">
+      </div>
     </section>
 
     <section id="catalog" tabindex="-1" aria-label="软件目录">

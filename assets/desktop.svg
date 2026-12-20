@@ -2,23 +2,23 @@
   <defs>
     <path id="star" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/>
     <pattern id="keys" width="4" height="3" patternUnits="userSpaceOnUse">
-      <path fill="#77958a" d="M0 0h3v2H0z"/>
+      <path fill="#707b9a" d="M0 0h3v2H0z"/>
     </pattern>
   </defs>
-  <path fill="#a9e6ce" d="M19 63h100v2h10v2h-10v2H94v4H40v-2H29v-2H12v-3h7z"/>
-  <path fill="#82ceaf" d="M22 62h90v5H22zm15 8h54v2H37z"/>
-  <g fill="#153e39">
+  <path opacity=".25" fill="#193965" d="M19 63h100v2h10v2h-10v2H94v4H40v-2H29v-2H12v-3h7z"/>
+  <path opacity=".25" fill="#193965" d="M22 62h90v5H22zm15 8h54v2H37z"/>
+  <g fill="#20274d">
     <!-- 主机外壳和背面散热孔 -->
     <path d="M47 6h46v2h6v2h5v2h4v4h2v36h-2v3h-4v5h-4v3H47v-2h-2v-6h-3v-3h-2V11h2V8h5z"/>
-    <path fill="#91b5a2" d="M93 10h5v2h5v2h3v3h2v34h-2v2h-5v2h-8z"/>
-    <path fill="#577e70" d="M95 47h13v4h-2v2h-5v3h-6zM97 19h1v11h-1zm3 1h1v11h-1zm3 1h1v11h-1z"/>
-    <path fill="#bdc9ae" d="M47 56h44v5H47z"/>
-    <path fill="#749684" d="M90 56h12v3h-4v2h-8z"/>
+    <path fill="#97a7c6" d="M93 10h5v2h5v2h3v3h2v34h-2v2h-5v2h-8z"/>
+    <path fill="#6375a0" d="M95 47h13v4h-2v2h-5v3h-6zM97 19h1v11h-1zm3 1h1v11h-1zm3 1h1v11h-1z"/>
+    <path fill="#c5cde1" d="M47 56h44v5H47z"/>
+    <path fill="#6f82a7" d="M90 56h12v3h-4v2h-8z"/>
     <path fill="#fff8da" d="M47 8h43v2h3v2h1v40h-2v2H44v-2h-2V12h2v-2h3z"/>
-    <path fill="#d4dbc0" d="M91 12h3v40h-2v2H44v-2h45v-2h2z"/>
+    <path fill="#cfcee2" d="M91 12h3v40h-2v2H44v-2h45v-2h2z"/>
     <path fill="#fff" d="M47 9h40v1H47zm-4 4h1v35h-1z"/>
     <!-- 显示器 -->
-    <path fill="#9eb3a1" d="M48 12h40v2h2v26h-2v2H48v-2h-2V14h2z"/>
+    <path fill="#a6afce" d="M48 12h40v2h2v26h-2v2H48v-2h-2V14h2z"/>
     <path d="M50 14h36v2h2v22h-2v2H50v-2h-2V16h2z"/>
     <path fill="#136158" d="M52 16h32v2h2v18h-2v2H52v-2h-2V18h2z"/>
     <path fill="#0e5049" d="M52 16h32v2H53v2h-1v16h-2V18h2z"/>
@@ -31,7 +31,7 @@
     <path d="M42 59h47v2h2v3h2v3h2v4H36v-4h2v-3h2v-3h2zM105 55h10v2h3v4h-2v2h-10v2h-2v-3h2v-1h9v-1h1v-2h-2v-1h-9z"/>
     <path fill="#fff8da" d="M43 61h45v2h1v2h2v2h1v2H39v-2h1v-2h2v-2h1z"/>
     <path fill="url(#keys)" d="M44 62h43v4H44zm-2 4h12v2H42zm34 0h13v2H76z"/>
-    <path fill="#9cb5a3" d="M56 66h19v2H56zM38 69h55v1H38z"/>
+    <path fill="#9aa7bf" d="M56 66h19v2H56zM38 69h55v1H38z"/>
     <path d="M101 62h8v1h2v2h2v4H98v-4h1v-2h2z"/>
     <path fill="#fff8da" d="M101 64h3v2h1v-2h4v2h2v1h-11v-2h1z"/>
     <!-- 盆栽 -->
@@ -44,11 +44,11 @@
     <path d="M117 29h3v2h2v2h2v2h2v2h2v2h2v2h2v2h-6v3h2v3h-2v2h-3v-3h-2v-3h-2v2h-2z"/>
     <path fill="#fff" d="M119 32h1v1h2v2h2v2h2v2h2v2h-5v3h1v2h1v2h-1v-2h-2v-3h-3z"/>
   </g>
-  <g fill="#198a70">
+  <g fill="#fff">
     <use href="#star" x="29" y="14"/><use href="#star" x="116" y="11"/>
     <use href="#star" x="5" y="47"/><path d="M15 22h2v2h-2zm113 31h2v2h-2zM32 29h2v2h-2z"/>
   </g>
-  <g fill="#ed9e32">
+  <g fill="#ffaf48">
     <use href="#star" x="8" y="10"/><use href="#star" x="131" y="22"/>
     <path d="M28 6h2v2h-2zM115 23h2v2h-2zM9 38h2v2H9z"/>
   </g>
