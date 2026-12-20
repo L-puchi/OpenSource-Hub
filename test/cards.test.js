@@ -16,7 +16,7 @@ assert.strictEqual(cards.highlight("Zotero 文献", "zot"), "<mark>Zot</mark>ero
 // 3. 关键词含正则特殊字符也能安全处理
 assert.strictEqual(cards.highlight("C++ 入门", "C++"), "<mark>C++</mark> 入门");
 
-// 4. 先转义再高亮，标签不会被注入
+// 4. 原文中的标签按普通文字显示
 assert.strictEqual(cards.highlight("a<b>c", "b"), "a&lt;<mark>b</mark>&gt;c");
 
 // 5. 多个关键词（空格分隔）都高亮
@@ -42,4 +42,13 @@ cards.setLink(anchor, "");
 assert.strictEqual(anchor.hidden, true);
 assert.deepStrictEqual(anchor.removed.sort(), ["href", "rel", "target"]);
 
-console.log("卡片辅助函数测试通过（7 组）");
+// 8. 后面的词不能命中已生成的标签或转义实体
+assert.strictEqual(cards.highlight("Git", "git m"), "<mark>Git</mark>");
+assert.strictEqual(cards.highlight("Anki", "a a"), "<mark>A</mark>nki");
+assert.strictEqual(cards.highlight("A & B", "amp"), "A &amp; B");
+assert.strictEqual(cards.highlight("A & B", "&"), "A <mark>&amp;</mark> B");
+
+// 9. 同一起点的重叠词优先高亮较长的匹配
+assert.strictEqual(cards.highlight("GitHub", "git github"), "<mark>GitHub</mark>");
+
+console.log("卡片辅助函数测试通过（9 组）");

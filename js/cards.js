@@ -35,15 +35,18 @@
       .replace(/"/g, "&quot;");
   }
 
-  /** 把命中的关键词包进 <mark>，先转义再替换，避免把数据当成 HTML 执行 */
+  /** 只在原文上匹配一次，避免后续关键词改写已生成的标签和转义实体。 */
   function highlight(text, keyword) {
-    var safe = escapeHtml(text);
-    normalizeText(keyword).split(" ").filter(Boolean).forEach(function (word) {
-      var pattern = escapeRegExp(word);
-      if (!pattern) return;
-      safe = safe.replace(new RegExp("(" + pattern + ")", "gi"), "<mark>$1</mark>");
-    });
-    return safe;
+    var words = normalizeText(keyword).split(" ").filter(Boolean);
+    if (!words.length) return escapeHtml(text);
+
+    words.sort(function (a, b) { return b.length - a.length; });
+    var pattern = new RegExp("(" + words.map(escapeRegExp).join("|") + ")", "gi");
+    return String(text == null ? "" : text).split(pattern).map(function (part, index) {
+      // 捕获组让命中的原文落在奇数位置。
+      var safe = escapeHtml(part);
+      return index % 2 ? "<mark>" + safe + "</mark>" : safe;
+    }).join("");
   }
 
   /** 设置官网 / 源码链接：地址为空时隐藏按钮，地址有效时新标签页打开 */
