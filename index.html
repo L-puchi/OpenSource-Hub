@@ -51,12 +51,11 @@
       <div class="intro">
         <h1 id="pageTitle">开源软件导航</h1>
         <p>按用途找软件，查看源码和许可说明。</p>
-        <!-- 搜索逻辑接入后，移除输入框和分类栏的 disabled。 -->
         <search>
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6" stroke-linecap="round"/>
           </svg>
-          <input id="searchInput" type="search" aria-label="搜索软件" placeholder="搜索软件名称或用途" disabled>
+          <input id="searchInput" type="search" aria-label="搜索软件" placeholder="搜索软件名称、用途或标签">
         </search>
       </div>
       <div class="scene" aria-hidden="true">
@@ -66,7 +65,7 @@
 
     <section id="catalog" tabindex="-1" aria-label="软件目录">
       <div class="toolbar">
-        <fieldset id="categoryFilter" aria-label="按分类筛选" disabled>
+        <fieldset id="categoryFilter" aria-label="按分类筛选">
           <button type="button" data-category="" aria-pressed="true">
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
               <path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/>
@@ -78,7 +77,7 @@
       </div>
 
       <ul id="softwareList"></ul>
-      <div id="emptyState">
+      <div id="emptyState" hidden>
         <img src="assets/folder.svg" width="100" height="76" alt="">
         <h2>还没有收录软件</h2>
         <p>你有哪些用得顺手的开源工具？</p>
@@ -112,5 +111,10 @@
     <span>OpenSource Hub</span>
     <a href="https://github.com/L-puchi/OpenSource-Hub/issues">反馈问题 <span aria-hidden="true">↗</span></a>
   </footer>
+
+  <!-- 脚本顺序：数据 → 筛选逻辑 → 页面绑定（搜索与分类由 js/app.js 接管） -->
+  <script src="js/data.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
