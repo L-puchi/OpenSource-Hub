@@ -22,7 +22,6 @@ const PLATFORMS = ["Windows", "macOS", "Linux", "Web"];
 const REQUIRED_STRINGS = ["name", "category", "description", "license", "website", "repository"];
 
 assert.ok(Array.isArray(data), "window.SOFTWARE_DATA 应该是数组");
-assert.strictEqual(data.length, 30, "当前应收录 30 款软件");
 
 const seenNames = new Set();
 const categoryCount = {};
@@ -39,9 +38,10 @@ data.forEach((item, index) => {
 
   assert.ok(CATEGORIES.includes(item.category), where + " 的分类不在允许范围内：" + item.category);
 
-  assert.ok(Array.isArray(item.tags) && item.tags.length > 0, where + " 的 tags 应为非空数组");
+  assert.ok(Array.isArray(item.tags) && item.tags.length >= 2, where + " 至少需要两个标签");
   item.tags.forEach((tag) => {
     assert.ok(typeof tag === "string" && tag.trim() !== "", where + " 的 tags 含空值");
+    assert.strictEqual(tag, tag.trim().toLowerCase(), where + " 的标签应使用小写且首尾不留空格");
   });
   assert.strictEqual(new Set(item.tags).size, item.tags.length, where + " 的 tags 有重复项");
 

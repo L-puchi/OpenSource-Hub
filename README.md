@@ -1,19 +1,19 @@
 # OpenSource Hub · 开源软件导航
 
-一个面向第一次接触开源软件的同学的导航网站：按用途发现软件，查看简介和许可说明，并一键跳转到官网或源码仓库。
+想给论文整理参考文献，或者在手机和电脑之间传文件？输入用途或软件名，就能找到相关工具，查看简介、许可说明、官网和源码。
 
 ![OpenSource Hub 桌面端预览](docs/screenshots/preview-desktop.png)
 
 ## 功能
 
-- 当前收录 **30 款**常用开源软件，覆盖学习与论文、编程与实验、设计与创作、效率与生活四个分类
+- 按用途整理常用开源软件，覆盖学习与论文、编程与实验、设计与创作、效率与生活四个分类
 - 实时搜索软件名称、简介与标签，多个关键词用空格分隔时需同时命中
 - 分类筛选，支持与搜索关键词同时生效
 - 显示当前结果数量；没有匹配结果时给出提示
 - 搜索结果中的关键词高亮
 - 每张软件卡片提供「官网」和「源码」两个链接，在新标签页打开
-- 支持浅色 / 深色主题切换，适配桌面和手机屏幕
-- 搜索关键词与分类会写入地址栏，方便分享和刷新后保留状态
+- 支持浅色和深色两种主题，可查看[手机端预览](docs/screenshots/preview-mobile.png)
+- 搜索关键词和分类会保存在地址栏里，刷新后能继续浏览。在线部署后可以直接分享筛选网址
 
 ## 快速开始
 
@@ -63,9 +63,9 @@ OpenSource-Hub/
 | `description` | string | 一句话中文简介，说明软件能帮用户做什么 | `"免费开源的文献管理工具…"` |
 | `tags` | string[] | 搜索关键词，小写、不重复，至少 2 个 | `["文献管理", "论文", "引用"]` |
 | `platforms` | string[] | 支持平台，取值来自 `Windows` / `macOS` / `Linux` / `Web` | `["Windows", "macOS", "Linux"]` |
-| `license` | string | 许可证标识（SPDX 风格） | `"AGPL-3.0"` |
-| `website` | string | 官方**官网**地址，必须是 `https` | `"https://www.zotero.org"` |
-| `repository` | string | 官方**源码仓库**地址，必须是 `https` | `"https://github.com/zotero/zotero"` |
+| `license` | string | 许可证标识或简要说明，涉及多种许可时注明适用范围 | `"AGPL-3.0"` |
+| `website` | string | 软件官网，必须是 `https` | `"https://www.zotero.org"` |
+| `repository` | string | 项目源码地址，必须是 `https` | `"https://github.com/zotero/zotero"` |
 
 示例：
 
@@ -93,7 +93,7 @@ node test/data.test.js
 node test/filter.test.js
 ```
 
-4. 刷新页面，新软件会自动出现在卡片列表中——**不需要修改 HTML、CSS 或 JS**。
+4. 刷新页面，确认新增卡片的分类、简介、官网和源码链接正确。无需再修改页面或筛选逻辑。
 
 如果通过 GitHub 贡献，请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，从最新 `main` 创建分支后提交 Pull Request。
 
@@ -103,7 +103,7 @@ node test/filter.test.js
 node test/data.test.js        # 数据格式、必填字段、分类、链接协议、重名检查
 node test/cards.test.js       # 高亮 / 转义 / 官网与源码链接设置
 node test/filter.test.js      # 搜索、分类筛选、排序、数量统计
-node scripts/check-links.js   # 联网检查 60 个官网 / 源码链接（需要网络）
+node scripts/check-links.js   # 联网检查所有官网和源码链接（需要网络）
 ```
 
 `scripts/check-links.js` 会对每个链接发起请求并跟随重定向；若个别站点返回 403/429，请人工在浏览器中打开确认。
@@ -114,7 +114,13 @@ node scripts/check-links.js   # 联网检查 60 个官网 / 源码链接（需�
 | --- | --- |
 | 成员 A | 仓库与页面结构、卡片布局与样式、明暗主题、手机 / 电脑适配、项目整合与发布 |
 | 成员 B | 实时搜索、分类筛选、搜索与分类叠加、结果数量、无结果提示 |
-| 成员 C | 软件信息格式设计、数据汇总（30 款）、卡片动态生成、官网 / 源码链接、项目 README 与数据 / 链接校验脚本 |
+| 成员 C | 软件信息格式设计、数据汇总、卡片动态生成、官网 / 源码链接、项目 README 与数据 / 链接校验脚本 |
+
+## 许可说明
+
+- [Visual Studio Code](https://code.visualstudio.com/docs/supporting/faq) 的 MIT 许可对应 Code - OSS 源码，微软发行版使用单独的产品许可。
+- [Audacity 的许可文件](https://github.com/audacity/audacity/blob/master/LICENSE.txt) 区分了整体发行版的 GPLv3 和部分源文件的许可。
+- [7-Zip 的许可文件](https://www.7-zip.org/license.txt) 列出了 LGPL、BSD 条款和部分代码适用的 unRAR 限制。
 
 ## 说明
 

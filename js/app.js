@@ -31,27 +31,26 @@
     category: F.ALL
   };
 
-  var ALL_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">' +
-    '<path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg>';
+  var categories = F.getCategories(data);
 
-  function escapeHtml(text) {
-    return String(text == null ? "" : text)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function renderCategories() {
+  // 分类只创建一次，保留页面中“全部”的图标和键盘焦点。
+  function initCategories() {
     var counts = F.countByCategory(data);
-    var html = F.getCategories(data).map(function (category) {
-      var active = category === state.category;
-      var label = category === F.ALL ? ALL_ICON + "全部" : escapeHtml(category);
-      return '<button type="button" data-category="' + escapeHtml(category) + '"' +
-        ' aria-pressed="' + active + '">' + label +
-        '<span class="count">' + (counts[category] || 0) + "</span></button>";
-    }).join("");
-    els.categoryBar.innerHTML = html;
+    var allButton = els.categoryBar.querySelector("button");
+    categories.forEach(function (category) {
+      var button = allButton;
+      if (category !== F.ALL) {
+        button = document.createElement("button");
+        button.type = "button";
+        button.textContent = category;
+        els.categoryBar.appendChild(button);
+      }
+      button.dataset.category = category;
+      var count = document.createElement("span");
+      count.className = "count";
+      count.textContent = counts[category];
+      button.appendChild(count);
+    });
   }
 
   function syncUrl() {
@@ -85,7 +84,9 @@
     els.list.hidden = results.length === 0;
     els.count.textContent = "共 " + results.length + " / " + data.length + " 款软件";
 
-    renderCategories();
+    els.categoryBar.querySelectorAll("button").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.dataset.category === state.category);
+    });
     syncUrl();
   }
 
@@ -93,7 +94,8 @@
     try {
       var params = new URLSearchParams(location.search);
       state.keyword = params.get("q") || "";
-      state.category = params.get("category") || F.ALL;
+      var category = params.get("category");
+      state.category = categories.includes(category) ? category : F.ALL;
     } catch (e) {
       state.keyword = "";
       state.category = F.ALL;
@@ -131,5 +133,6 @@
   });
 
   readUrl();
+  initCategories();
   render();
 })();

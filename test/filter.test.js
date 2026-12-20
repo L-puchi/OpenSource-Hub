@@ -7,20 +7,25 @@
 const assert = require("assert");
 const F = require("../js/filter.js");
 
-// 在 Node 里加载浏览器格式的示例数据
-global.window = {};
-require("../js/data.js");
-const data = global.window.SOFTWARE_DATA;
+// 用固定样本验证筛选规则，正式目录增删条目时不必改动这些用例。
+const data = [
+  { name: "Zotero", category: "学习与论文", description: "论文引用", platforms: ["Windows"] },
+  { name: "Anki", category: "学习与论文", tags: ["背单词"] },
+  { name: "Git 客户端", category: "编程与实验", tags: ["传文件"], platforms: ["Web"] },
+  { name: "Git", category: "编程与实验", platforms: ["macOS"] },
+  { name: "画板", category: "设计与创作", license: "MIT" },
+  { name: "LocalSend", category: "效率与生活", tags: ["传文件"] }
+];
 
 function names(list) {
   return list.map((item) => item.name);
 }
 
-// 1. 示例数据有 30 款
-assert.strictEqual(data.length, 30, "示例数据应为 30 款");
+// 1. 空目录
+assert.deepStrictEqual(F.filterSoftware([], {}), []);
 
 // 2. 无条件时返回全部
-assert.strictEqual(F.filterSoftware(data, {}).length, 30);
+assert.deepStrictEqual(F.filterSoftware(data, {}), data);
 
 // 3. 按名称搜索（不区分大小写）
 assert.deepStrictEqual(names(F.filterSoftware(data, { keyword: "zotero" })), ["Zotero"]);
@@ -65,23 +70,21 @@ assert.deepStrictEqual(byName, byName.slice().sort((a, b) => a.localeCompare(b, 
 
 // 13. 分类统计与选项生成
 const counts = F.countByCategory(data);
-assert.strictEqual(counts["全部"], 30);
-assert.strictEqual(
-  counts["学习与论文"] + counts["编程与实验"] + counts["设计与创作"] + counts["效率与生活"],
-  30
-);
+assert.deepStrictEqual(counts, {
+  "全部": data.length, "学习与论文": 2, "编程与实验": 2, "设计与创作": 1, "效率与生活": 1
+});
 assert.deepStrictEqual(F.getCategories(data), ["全部", "学习与论文", "编程与实验", "设计与创作", "效率与生活"]);
 assert.ok(F.getPlatforms(data).includes("Windows"));
 assert.ok(F.getLicenses(data).includes("MIT"));
 
 // 14. 筛选不修改原数据顺序
 const before = names(data).join(",");
-F.filterSoftware(data, { keyword: "笔记", sortBy: "name" });
+F.filterSoftware(data, { sortBy: "name" });
 assert.strictEqual(names(data).join(","), before);
 
-console.log("全部测试通过（15 组）");
+// 15. 新增条目后，筛选结果和数量统计同步变化
+const extended = data.concat({ name: "新增软件", category: "编程与实验" });
+assert.strictEqual(F.countByCategory(extended)["全部"], extended.length);
+assert.strictEqual(F.filterSoftware(extended, { category: "编程与实验" }).length, 3);
 
-// 15. 不使用图里的示例软件
-assert.ok(!names(data).includes("Blender"));
-assert.ok(!names(data).includes("Godot"));
-assert.ok(!names(data).includes("VLC"));
+console.log("筛选逻辑测试通过（15 组）");

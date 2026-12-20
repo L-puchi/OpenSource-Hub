@@ -285,7 +285,9 @@ footer {
   h1 { font-size: 29px; }
   .intro p { margin: 6px 0 16px; text-wrap: balance; }
   #catalog { margin-block: 20px; }
-  .toolbar { padding-bottom: 14px; }
+  .toolbar { padding-bottom: 14px; gap: 10px; }
+  #categoryFilter { gap: 4px; }
+  #categoryFilter button { padding: 9px 8px; font-size: 14px; gap: 6px; }
   #emptyState, #noResults { padding: 32px 0; }
   footer { font-size: 13px; }
 }
