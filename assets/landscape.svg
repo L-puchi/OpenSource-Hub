@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 90" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <style>
+    #night { --sky: url(#morning); --cloud: #fff; --ridge: #a4b9f6; --peak: #edf5ff;
+      --hill: #828edc; --trees: #45839a; --pine: #296472; --field: #83d6ba; --grass: #56bba0; }
+    #night:target { --sky: url(#dusk); --cloud: #767ec4; --ridge: #545797; --peak: #999adb;
+      --hill: #3b447f; --trees: #253d69; --pine: #1a2d50; --field: #365779; --grass: #2c4867; }
+    #night:not(:target) .stars, #night:target .sun { display: none; }
+  </style>
+  <defs>
+    <linearGradient id="morning" x2="0" y2="1">
+      <stop stop-color="#a7d8ff"/><stop offset=".44" stop-color="#d7e9ff"/>
+      <stop offset=".72" stop-color="#ffdfc7"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#171e4d"/><stop offset=".45" stop-color="#3d4c9b"/>
+      <stop offset=".74" stop-color="#b37cb6"/>
+    </linearGradient>
+    <path id="cloud" d="M0 10h4V8h6V4h4V2h9v2h3v3h6v2h4v2h6v2H0z"/>
+    <path id="pine" d="M5 0h2v4h2v4h2v3H9v2h2v3h2v3H0v-3h2v-3h2v-2H2V8h2V4h1z"/>
+    <path id="star" d="M2 0h1v2h2v1H3v2H2V3H0V2h2z"/>
+  </defs>
+  <g id="night">
+    <path fill="var(--sky)" d="M0 0h240v90H0z"/>
+    <g class="sun">
+      <circle cx="205" cy="19" r="16" fill="#ffefc0" opacity=".35"/>
+      <path fill="#fff4b8" d="M200 7h10v2h3v2h2v3h2v10h-2v3h-2v2h-3v2h-10v-2h-3v-2h-2v-3h-2V14h2v-3h2V9h3z"/>
+      <path fill="#ffc867" d="M201 9h8v2h3v2h2v3h1v7h-2v3h-3v2h-10v-2h-2v-2h-2V14h2v-3h3z"/>
+    </g>
+    <g class="stars" fill="#fff1af">
+      <path d="M205 6h5v2h-4v3h-2v8h2v3h3v2h7v-2h3v3h-2v3h-3v2h-12v-2h-4v-3h-2v-3h-1V13h2v-3h3V8h5z"/>
+      <use href="#star" x="90" y="11"/><use href="#star" x="177" y="13"/>
+      <use href="#star" x="222" y="7"/><use href="#star" x="55" y="26"/>
+      <path fill="#c8dbff" d="M61 8h1v1h-1zm19 10h2v2h-2zm-14 19h1v1h-1zm39-32h1v1h-1zm17 6h1v1h-1zm29-6h1v1h-1zm35 2h2v2h-2zm-2 16h1v1h-1zm26-9h2v2h-2zm20 3h1v1h-1zm-9 15h1v1h-1z"/>
+    </g>
+    <g fill="var(--cloud)">
+      <use href="#cloud" x="49" y="17"/><use href="#cloud" x="218" y="14"/>
+      <path d="M74 32h21v2H74zm-11 4h6v1h-6zm122-6h12v-2h8v4h-20zm21 5h8v1h-8z"/>
+    </g>
+    <path fill="var(--ridge)" d="M0 65h38v-4h8v-5h7v-4h5v-4h5v-4h5v-5h5v4h5v5h6v4h7v4h15V46h45v8h26v-3h6v-4h8v-4h5v-3h6v5h4v3h4v-6h5v-4h4v-4h5v-4h5v4h4v6h5v4h4v35H0z"/>
+    <path fill="var(--peak)" d="M53 52h5v-4h5v-4h5v-5h5v4h5v5h6v4h-8v-3h-5v-3h-3v4h-6v2h-4v2h-5zm157-10h5v-4h4v-4h5v-4h5v4h4v6h5v4h-6v-3h-5v-3h-4v3h-5v3h-8z"/>
+    <path fill="var(--hill)" d="M23 68h25v-4h12v-4h9v-3h15v3h13v5h75v-3h11v-4h11v-3h9v-3h9v4h10v-5h18v29H23z"/>
+    <g fill="var(--trees)">
+      <path d="M20 68h33v-2h11v3h12v-3h7v3h97v-3h9v-2h14v-4h8v2h11v-5h18v22H20z"/>
+      <use href="#pine" x="48" y="51"/><use href="#pine" x="57" y="55"/>
+      <use href="#pine" x="76" y="51"/><use href="#pine" x="180" y="49"/>
+      <use href="#pine" x="203" y="46"/><use href="#pine" x="214" y="49"/>
+      <use href="#pine" x="227" y="42"/>
+    </g>
+    <g fill="var(--pine)">
+      <use href="#pine" transform="translate(65 51) scale(1.25)"/>
+      <use href="#pine" x="83" y="58"/><use href="#pine" x="199" y="56"/>
+      <use href="#pine" transform="translate(209 47) scale(1.35)"/>
+      <use href="#pine" transform="translate(222 37) scale(1.75)"/>
+    </g>
+    <path fill="var(--field)" d="M0 73h50v-3h20v2h21v-3h20v-2h63v3h17v2h22v-3h27v21H0z"/>
+    <path fill="var(--grass)" d="M0 82h45v-3h22v2h17v3h13v3h63v-2h20v-1h17v-4h14v-3h29v13H0zM62 74h8v1h-8zm12 2h6v1h-6zm114-1h6v1h-6zm12-1h9v1h-9z"/>
+    <path fill="#ffce74" d="M74 73h2v2h-2zm10 8h2v2h-2zm122-3h2v2h-2zm12 4h2v2h-2zm8-8h2v2h-2z"/>
+    <path fill="#ffeff4" d="M78 78h2v2h-2zm13 7h2v2h-2zm108-3h2v2h-2zm13-7h2v2h-2zm19 4h2v2h-2z"/>
+  </g>
+</svg>
