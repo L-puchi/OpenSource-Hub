@@ -1,53 +1,326 @@
 /**
- * 示例数据（30 款），按大学生日常学习生活场景挑选，
- * 用于演示和测试 B 部分的搜索 / 分类 / 筛选。
- * 正式合并时，C 同学可以按同样的字段格式替换或扩充这里的数据。
+ * OpenSource Hub · 软件数据（C 部分）
  *
- * 字段约定：
- * name        软件名称（必填）
- * category    分类（必填）：学习与论文 / 编程与实验 / 设计与创作 / 效率与生活
- * description 一句话介绍，写清大学生在什么场景下用（必填）
- * tags        标签数组，用于搜索，尽量放学生会搜的词
- * platforms   平台数组：Windows / macOS / Linux / Web
- * license     开源许可证
- * url         项目地址
+ * 三位成员各收集 10 款开源软件，共 30 款。
+ * 统一格式（每条都必须包含以下字段）：
+ *   name        string   软件名称（唯一）
+ *   category    string   分类，四选一：学习与论文 / 编程与实验 / 设计与创作 / 效率与生活
+ *   description string   一句话中文简介（建议 20~45 字）
+ *   tags        string[] 搜索关键词（小写，至少 2 个）
+ *   platforms   string[] 支持平台：Windows / macOS / Linux / Web
+ *   license     string   SPDX 许可证标识，例如 MIT、Apache-2.0、GPL-3.0
+ *   website     string   官网地址（https，不含国内镜像）
+ *   repository  string   官方源码仓库地址（https）
+ *
+ * 新增 / 修改软件只需编辑数组中的一条记录，无需改动 HTML 或 JS。
+ * 修改后可运行 `node test/data.test.js` 和 `node test/filter.test.js` 自检。
  */
 window.SOFTWARE_DATA = [
-  // 学习与论文
-  { name: "Zotero", category: "学习与论文", description: "写论文时收集文献、自动生成参考文献和引用格式", tags: ["论文", "文献", "引用", "参考文献"], platforms: ["Windows", "macOS", "Linux"], license: "AGPL-3.0", url: "https://www.zotero.org" },
-  { name: "Anki", category: "学习与论文", description: "用间隔重复卡片背单词、记知识点，期末复习神器", tags: ["背单词", "记忆", "复习", "卡片", "四六级"], platforms: ["Windows", "macOS", "Linux"], license: "AGPL-3.0", url: "https://apps.ankiweb.net" },
-  { name: "Joplin", category: "学习与论文", description: "支持 Markdown 的课堂笔记应用，可加密同步到手机", tags: ["笔记", "课堂笔记", "Markdown", "同步"], platforms: ["Windows", "macOS", "Linux"], license: "AGPL-3.0", url: "https://joplinapp.org" },
-  { name: "Logseq", category: "学习与论文", description: "双向链接的本地笔记，适合整理课程知识体系", tags: ["笔记", "知识管理", "双向链接"], platforms: ["Windows", "macOS", "Linux"], license: "AGPL-3.0", url: "https://logseq.com" },
-  { name: "LibreOffice", category: "学习与论文", description: "免费办公套件，做课程作业文档、表格和汇报 PPT", tags: ["文档", "表格", "PPT", "汇报", "小组作业"], platforms: ["Windows", "macOS", "Linux"], license: "MPL-2.0", url: "https://www.libreoffice.org" },
-  { name: "Stirling-PDF", category: "学习与论文", description: "本地处理 PDF：合并、拆分、压缩、加水印，不用上传到陌生网站", tags: ["PDF", "合并PDF", "压缩", "论文"], platforms: ["Windows", "macOS", "Linux", "Web"], license: "MIT", url: "https://www.stirlingpdf.com" },
-  { name: "Xournal++", category: "学习与论文", description: "在 PDF 课件和讲义上直接手写批注、做课堂笔记", tags: ["PDF批注", "手写笔记", "课件", "平板"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-2.0", url: "https://xournalpp.github.io" },
-  { name: "Calibre", category: "学习与论文", description: "电子书管理与格式转换，把教材和课外书整理成图书馆", tags: ["电子书", "教材", "阅读", "格式转换"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-3.0", url: "https://calibre-ebook.com" },
+  /* ==================== 学习与论文（8 款） ==================== */
+  {
+    name: "Zotero",
+    category: "学习与论文",
+    description: "免费开源的文献管理工具，自动抓取网页文献信息，支持分组、标签与 Word 论文引用插入。",
+    tags: ["文献管理", "参考文献", "论文", "引用", "research"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "AGPL-3.0",
+    website: "https://www.zotero.org",
+    repository: "https://github.com/zotero/zotero"
+  },
+  {
+    name: "Anki",
+    category: "学习与论文",
+    description: "基于间隔重复记忆算法的闪卡工具，适合背单词、记概念和考前复习。",
+    tags: ["闪卡", "记忆", "间隔重复", "背单词", "复习"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "AGPL-3.0",
+    website: "https://apps.ankiweb.net",
+    repository: "https://github.com/ankitects/anki"
+  },
+  {
+    name: "JabRef",
+    category: "学习与论文",
+    description: "以 BibTeX 为核心的文献管理软件，适合 LaTeX 用户整理参考文献和批量导出引文。",
+    tags: ["bibtex", "文献管理", "latex", "论文", "引文"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "MIT",
+    website: "https://www.jabref.org",
+    repository: "https://github.com/JabRef/jabref"
+  },
+  {
+    name: "Zettlr",
+    category: "学习与论文",
+    description: "面向学术写作的 Markdown 编辑器，支持文献引用、导出 PDF 与一体化写作流程。",
+    tags: ["markdown", "写作", "论文", "笔记", "学术"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-3.0",
+    website: "https://www.zettlr.com",
+    repository: "https://github.com/Zettlr/Zettlr"
+  },
+  {
+    name: "TeXstudio",
+    category: "学习与论文",
+    description: "LaTeX 论文排版编辑器，内置语法高亮、自动补全和 PDF 实时预览。",
+    tags: ["latex", "论文排版", "tex", "写作"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-3.0",
+    website: "https://www.texstudio.org",
+    repository: "https://github.com/texstudio-org/texstudio"
+  },
+  {
+    name: "GoldenDict-ng",
+    category: "学习与论文",
+    description: "本地词典与划词翻译工具，可加载多种开源词典，查词快速且不用联网。",
+    tags: ["词典", "翻译", "英语", "查词"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-3.0",
+    website: "https://xiaoyifang.github.io/goldendict-ng/",
+    repository: "https://github.com/xiaoyifang/goldendict-ng"
+  },
+  {
+    name: "QGIS",
+    category: "学习与论文",
+    description: "开源地理信息系统，用于地图制图、空间数据分析与遥感影像处理。",
+    tags: ["gis", "地理", "地图", "遥感", "空间分析"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-2.0",
+    website: "https://qgis.org",
+    repository: "https://github.com/qgis/QGIS"
+  },
+  {
+    name: "Xournal++",
+    category: "学习与论文",
+    description: "手写笔记与 PDF 批注工具，适合平板或数位板用户做课堂笔记、标注讲义。",
+    tags: ["手写", "笔记", "pdf", "批注"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-2.0",
+    website: "https://xournalpp.github.io",
+    repository: "https://github.com/xournalpp/xournalpp"
+  },
 
-  // 编程与实验
-  { name: "VSCodium", category: "编程与实验", description: "写课程代码的编辑器，VS Code 的去遥测社区版", tags: ["编程", "代码编辑器", "IDE", "课程作业"], platforms: ["Windows", "macOS", "Linux"], license: "MIT", url: "https://vscodium.com" },
-  { name: "Git", category: "编程与实验", description: "小组项目协作和代码版本管理，交大作业不怕改崩", tags: ["版本控制", "小组作业", "协作", "代码"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-2.0", url: "https://git-scm.com" },
-  { name: "Python", category: "编程与实验", description: "编程课、数据分析和爬虫实验最常用的语言", tags: ["编程语言", "数据分析", "爬虫", "实验"], platforms: ["Windows", "macOS", "Linux"], license: "PSF-2.0", url: "https://www.python.org" },
-  { name: "JupyterLab", category: "编程与实验", description: "交互式笔记本，写实验报告时代码、图表和说明放一起", tags: ["实验报告", "数据分析", "笔记本", "Python"], platforms: ["Windows", "macOS", "Linux", "Web"], license: "BSD-3-Clause", url: "https://jupyter.org" },
-  { name: "VirtualBox", category: "编程与实验", description: "在自己电脑上装 Linux 虚拟机，做操作系统实验", tags: ["虚拟机", "Linux", "操作系统实验"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-3.0", url: "https://www.virtualbox.org" },
-  { name: "Wireshark", category: "编程与实验", description: "计算机网络课抓包分析，看清数据包长什么样", tags: ["抓包", "计算机网络", "实验"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-2.0", url: "https://www.wireshark.org" },
-  { name: "DBeaver Community", category: "编程与实验", description: "数据库课用的图形化工具，连 MySQL、PostgreSQL 都行", tags: ["数据库", "SQL", "实验"], platforms: ["Windows", "macOS", "Linux"], license: "Apache-2.0", url: "https://dbeaver.io" },
-  { name: "Bruno", category: "编程与实验", description: "调试自己写的接口，请求集合存本地方便小组共享", tags: ["API", "接口调试", "后端", "小组作业"], platforms: ["Windows", "macOS", "Linux"], license: "MIT", url: "https://www.usebruno.com" },
+  /* ==================== 编程与实验（8 款） ==================== */
+  {
+    name: "Git",
+    category: "编程与实验",
+    description: "分布式版本控制工具，记录代码每一次改动，是团队协作和开源贡献的基础。",
+    tags: ["版本控制", "代码", "协作", "git"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-2.0",
+    website: "https://git-scm.com",
+    repository: "https://github.com/git/git"
+  },
+  {
+    name: "Python",
+    category: "编程与实验",
+    description: "通用编程语言，语法简洁，广泛用于数据分析、人工智能、Web 与自动化脚本。",
+    tags: ["编程语言", "数据分析", "人工智能", "脚本"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "PSF-2.0",
+    website: "https://www.python.org",
+    repository: "https://github.com/python/cpython"
+  },
+  {
+    name: "Visual Studio Code",
+    category: "编程与实验",
+    description: "开源核心的代码编辑器，插件生态丰富，支持几乎所有主流编程语言。",
+    tags: ["编辑器", "ide", "插件", "代码"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "MIT",
+    website: "https://code.visualstudio.com",
+    repository: "https://github.com/microsoft/vscode"
+  },
+  {
+    name: "GCC",
+    category: "编程与实验",
+    description: "GNU 编译器集合，支持 C/C++ 等语言的编译，是 Linux 和开源生态的编译基石。",
+    tags: ["c", "c++", "编译", "编译器"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-3.0",
+    website: "https://gcc.gnu.org",
+    repository: "https://github.com/gcc-mirror/gcc"
+  },
+  {
+    name: "Node.js",
+    category: "编程与实验",
+    description: "基于 V8 引擎的 JavaScript 运行时，用于开发命令行工具、Web 服务与前端工程。",
+    tags: ["javascript", "后端", "运行时", "web"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "MIT",
+    website: "https://nodejs.org",
+    repository: "https://github.com/nodejs/node"
+  },
+  {
+    name: "Jupyter",
+    category: "编程与实验",
+    description: "交互式计算笔记本，把代码、运行结果和说明文字整合在同一文档中，适合实验记录。",
+    tags: ["notebook", "数据分析", "python", "实验"],
+    platforms: ["Windows", "macOS", "Linux", "Web"],
+    license: "BSD-3-Clause",
+    website: "https://jupyter.org",
+    repository: "https://github.com/jupyter/jupyter"
+  },
+  {
+    name: "Docker Engine",
+    category: "编程与实验",
+    description: "开源容器引擎，将应用及依赖打包为一致的运行环境，方便部署与实验复现。",
+    tags: ["容器", "部署", "虚拟化", "docker"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "Apache-2.0",
+    website: "https://www.docker.com",
+    repository: "https://github.com/moby/moby"
+  },
+  {
+    name: "PyTorch",
+    category: "编程与实验",
+    description: "深度学习框架，提供张量计算与自动求导，适合模型实验和教学。",
+    tags: ["深度学习", "机器学习", "人工智能", "python"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "BSD-3-Clause",
+    website: "https://pytorch.org",
+    repository: "https://github.com/pytorch/pytorch"
+  },
 
-  // 设计与创作
-  { name: "Krita", category: "设计与创作", description: "数字绘画软件，画插画、做课程海报都顺手", tags: ["绘画", "插画", "海报", "板绘"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-3.0", url: "https://krita.org" },
-  { name: "GIMP", category: "设计与创作", description: "免费修图软件，社团推文配图、证件照处理都能做", tags: ["修图", "图片编辑", "社团", "海报"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-3.0", url: "https://www.gimp.org" },
-  { name: "Inkscape", category: "设计与创作", description: "矢量绘图软件，做 Logo、流程图和论文示意图", tags: ["矢量图", "Logo", "流程图", "论文配图"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-3.0", url: "https://inkscape.org" },
-  { name: "OBS Studio", category: "设计与创作", description: "录课程展示视频、直播和录屏的免费工具", tags: ["录屏", "直播", "课程展示", "视频"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-2.0", url: "https://obsproject.com" },
-  { name: "Kdenlive", category: "设计与创作", description: "剪辑课程视频、社团活动记录的免费剪辑软件", tags: ["剪视频", "视频编辑", "社团"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-3.0", url: "https://kdenlive.org" },
-  { name: "Audacity", category: "设计与创作", description: "录制和剪辑音频，做播客、配音和听力材料", tags: ["录音", "音频编辑", "播客", "配音"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-3.0", url: "https://www.audacityteam.org" },
-  { name: "darktable", category: "设计与创作", description: "摄影社团修 RAW 照片的免费暗房软件", tags: ["摄影", "修图", "RAW", "社团"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-3.0", url: "https://www.darktable.org" },
+  /* ==================== 设计与创作（7 款） ==================== */
+  {
+    name: "GIMP",
+    category: "设计与创作",
+    description: "GNU 图像处理程序，支持图层、蒙版和丰富滤镜，可完成图片编辑、海报与修图。",
+    tags: ["图像处理", "修图", "海报", "位图"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-3.0",
+    website: "https://www.gimp.org",
+    repository: "https://github.com/GNOME/gimp"
+  },
+  {
+    name: "Inkscape",
+    category: "设计与创作",
+    description: "专业矢量图形编辑器，适合设计图标、Logo、插画和可缩放的 SVG 海报。",
+    tags: ["矢量图", "svg", "图标", "logo", "插画"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-3.0",
+    website: "https://inkscape.org",
+    repository: "https://gitlab.com/inkscape/inkscape"
+  },
+  {
+    name: "Krita",
+    category: "设计与创作",
+    description: "面向插画师和漫画作者的数字绘画软件，提供丰富的笔刷引擎和绘画辅助工具。",
+    tags: ["绘画", "插画", "漫画", "笔刷"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-3.0",
+    website: "https://krita.org",
+    repository: "https://github.com/KDE/krita"
+  },
+  {
+    name: "Audacity",
+    category: "设计与创作",
+    description: "音频录制与编辑软件，支持多轨编辑、降噪、剪切和常见格式导出。",
+    tags: ["音频", "录音", "剪辑", "降噪"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-2.0",
+    website: "https://www.audacityteam.org",
+    repository: "https://github.com/audacity/audacity"
+  },
+  {
+    name: "Shotcut",
+    category: "设计与创作",
+    description: "跨平台开源视频剪辑器，界面简洁，支持 4K、多种格式与滤镜转场。",
+    tags: ["视频剪辑", "转场", "滤镜", "剪辑"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-3.0",
+    website: "https://shotcut.org",
+    repository: "https://github.com/mltframework/shotcut"
+  },
+  {
+    name: "Darktable",
+    category: "设计与创作",
+    description: "摄影后期处理与照片管理软件，支持 RAW 文件和非破坏性编辑。",
+    tags: ["摄影", "raw", "调色", "照片管理"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-3.0",
+    website: "https://www.darktable.org",
+    repository: "https://github.com/darktable-org/darktable"
+  },
+  {
+    name: "Penpot",
+    category: "设计与创作",
+    description: "开源界面设计与原型协作工具，支持多人实时协作，可在浏览器直接使用。",
+    tags: ["ui设计", "原型", "协作", "figma"],
+    platforms: ["Web", "Windows", "macOS", "Linux"],
+    license: "MPL-2.0",
+    website: "https://penpot.app",
+    repository: "https://github.com/penpot/penpot"
+  },
 
-  // 效率与生活
-  { name: "LocalSend", category: "效率与生活", description: "宿舍里电脑手机互传文件，不用数据线不用开会员", tags: ["传文件", "宿舍", "手机电脑互传"], platforms: ["Windows", "macOS", "Linux"], license: "Apache-2.0", url: "https://localsend.org" },
-  { name: "Syncthing", category: "效率与生活", description: "在自己几台设备间自动同步课件和作业文件夹", tags: ["文件同步", "备份", "课件"], platforms: ["Windows", "macOS", "Linux"], license: "MPL-2.0", url: "https://syncthing.net" },
-  { name: "KeePassXC", category: "效率与生活", description: "离线密码管理器，教务系统、邮箱密码不用记本子上", tags: ["密码管理", "安全", "账号"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-3.0", url: "https://keepassxc.org" },
-  { name: "Bitwarden", category: "效率与生活", description: "跨设备同步的密码管理器，手机电脑都能自动填充", tags: ["密码管理", "同步", "账号"], platforms: ["Windows", "macOS", "Linux", "Web"], license: "GPL-3.0", url: "https://bitwarden.com" },
-  { name: "Thunderbird", category: "效率与生活", description: "学校邮箱客户端，重要通知邮件集中看", tags: ["邮箱", "学校邮箱", "邮件"], platforms: ["Windows", "macOS", "Linux"], license: "MPL-2.0", url: "https://www.thunderbird.net" },
-  { name: "qBittorrent", category: "效率与生活", description: "无广告的 BT 下载工具，下课程资源和系统镜像", tags: ["下载", "BT", "资源"], platforms: ["Windows", "macOS", "Linux"], license: "GPL-3.0", url: "https://www.qbittorrent.org" },
-  { name: "PowerToys", category: "效率与生活", description: "微软官方小工具集，分屏、批量改名、取色都方便", tags: ["效率工具", "分屏", "批量改名", "Windows"], platforms: ["Windows"], license: "MIT", url: "https://learn.microsoft.com/windows/powertoys" }
+  /* ==================== 效率与生活（7 款） ==================== */
+  {
+    name: "LibreOffice",
+    category: "效率与生活",
+    description: "开源办公套件，包含文字处理、电子表格和演示文稿，兼容常见 Office 文档格式。",
+    tags: ["办公", "文档", "表格", "演示", "docx"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "MPL-2.0",
+    website: "https://www.libreoffice.org",
+    repository: "https://github.com/LibreOffice/core"
+  },
+  {
+    name: "Thunderbird",
+    category: "效率与生活",
+    description: "开源邮件客户端，支持多账号收件、日历、通讯录与加密邮件。",
+    tags: ["邮件", "邮箱", "日历", "rss"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "MPL-2.0",
+    website: "https://www.thunderbird.net",
+    repository: "https://github.com/mozilla/releases-comm-central"
+  },
+  {
+    name: "qBittorrent",
+    category: "效率与生活",
+    description: "开源 BT 下载工具，界面简洁、无广告，支持种子管理、限速和远程控制。",
+    tags: ["下载", "bt", "种子", "torrent"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-2.0",
+    website: "https://www.qbittorrent.org",
+    repository: "https://github.com/qbittorrent/qBittorrent"
+  },
+  {
+    name: "7-Zip",
+    category: "效率与生活",
+    description: "高压缩比的文件压缩与解压工具，支持 7z、ZIP、RAR 等常见格式。",
+    tags: ["压缩", "解压", "7z", "zip"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "LGPL-2.1",
+    website: "https://www.7-zip.org",
+    repository: "https://github.com/ip7z/7zip"
+  },
+  {
+    name: "LocalSend",
+    category: "效率与生活",
+    description: "跨平台局域网文件传输工具，无需账号和网络，手机电脑之间快速互传文件。",
+    tags: ["传文件", "局域网", "传输", "跨平台"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "Apache-2.0",
+    website: "https://localsend.org",
+    repository: "https://github.com/localsend/localsend"
+  },
+  {
+    name: "KeePassXC",
+    category: "效率与生活",
+    description: "本地保存密码的开源密码管理器，使用加密数据库，不依赖云端服务。",
+    tags: ["密码管理", "加密", "安全", "账号"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-2.0",
+    website: "https://keepassxc.org",
+    repository: "https://github.com/keepassxreboot/keepassxc"
+  },
+  {
+    name: "Flameshot",
+    category: "效率与生活",
+    description: "开源截图与标注工具，支持区域截图、箭头、文字标注、模糊和一键分享。",
+    tags: ["截图", "标注", "屏幕", "打码"],
+    platforms: ["Windows", "macOS", "Linux"],
+    license: "GPL-3.0",
+    website: "https://flameshot.org",
+    repository: "https://github.com/flameshot-org/flameshot"
+  }
 ];
