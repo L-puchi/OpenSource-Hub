@@ -1,15 +1,17 @@
 /**
  * OpenSource Hub · 搜索 / 分类适配层
  *
- * 逻辑来自 B 同学的 js/filter.js（只做筛选与排序，不碰 DOM），
+ * 逻辑来自 B 同学的 js/filter.js（只做筛选与排序，不碰 DOM）；
+ * 卡片生成与官网 / 源码链接由 C 同学的 js/cards.js 负责；
  * 这里把筛选结果接到 A 同学的页面结构上：
- *   #searchInput / #categoryFilter / #resultCount / #softwareList / #softwareCard / #noResults
+ *   #searchInput / #categoryFilter / #resultCount / #softwareList / #noResults
  * 样式与主题（style.css + theme.js）保持 A 的版本不变。
  */
 (function () {
   "use strict";
 
   var F = window.OpenSourceFilter;
+  var Cards = window.OpenSourceCards;
   var data = window.SOFTWARE_DATA || [];
 
   var els = {
@@ -22,7 +24,7 @@
     tpl: document.getElementById("softwareCard")
   };
 
-  if (!F || !els.list || !els.tpl) return;
+  if (!F || !Cards || !els.list || !els.tpl) return;
 
   var state = {
     keyword: "",
@@ -32,27 +34,12 @@
   var ALL_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">' +
     '<path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg>';
 
-  function escapeRegExp(text) {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-
   function escapeHtml(text) {
     return String(text == null ? "" : text)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
-  }
-
-  /** 把命中的关键词包进 <mark>，输入先转义再做替换，避免注入 */
-  function highlight(text, keyword) {
-    var safe = escapeHtml(text);
-    F.normalizeText(keyword).split(" ").filter(Boolean).forEach(function (word) {
-      var pattern = escapeRegExp(word);
-      if (!pattern) return;
-      safe = safe.replace(new RegExp("(" + pattern + ")", "gi"), "<mark>$1</mark>");
-    });
-    return safe;
   }
 
   function renderCategories() {
@@ -65,37 +52,6 @@
         '<span class="count">' + (counts[category] || 0) + "</span></button>";
     }).join("");
     els.categoryBar.innerHTML = html;
-  }
-
-  function fillCard(node, item) {
-    var name = node.querySelector(".software-name");
-    var category = node.querySelector(".software-category");
-    var desc = node.querySelector(".software-description");
-    var license = node.querySelector(".software-license");
-    var website = node.querySelector(".website");
-    var repository = node.querySelector(".repository");
-
-    name.innerHTML = highlight(item.name, state.keyword);
-    category.textContent = item.category || "";
-    desc.innerHTML = highlight(item.description, state.keyword);
-    license.textContent = item.license || "";
-
-    var site = item.website || item.url || "";
-    if (site) {
-      website.href = site;
-      website.hidden = false;
-    } else {
-      website.hidden = true;
-    }
-
-    var repo = item.repository || item.repo || "";
-    if (repo) {
-      repository.href = repo;
-      repository.hidden = false;
-    } else {
-      repository.hidden = true;
-    }
-    return node;
   }
 
   function syncUrl() {
@@ -117,13 +73,11 @@
       sortBy: "relevance"
     });
 
-    var frag = document.createDocumentFragment();
-    results.forEach(function (item) {
-      var node = els.tpl.content.firstElementChild.cloneNode(true);
-      frag.appendChild(fillCard(node, item));
+    // 卡片模板克隆、文本高亮和官网 / 源码链接统一交给 js/cards.js
+    Cards.render(els.list, results, {
+      template: els.tpl,
+      keyword: state.keyword
     });
-    els.list.textContent = "";
-    els.list.appendChild(frag);
 
     var hasData = data.length > 0;
     els.empty.hidden = hasData;
