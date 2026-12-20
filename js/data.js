@@ -1,22 +1,21 @@
 /**
  * OpenSource Hub · 软件数据（C 部分）
  *
- * 三位成员各收集 10 款开源软件，共 30 款。
  * 统一格式（每条都必须包含以下字段）：
  *   name        string   软件名称（唯一）
  *   category    string   分类，四选一：学习与论文 / 编程与实验 / 设计与创作 / 效率与生活
  *   description string   一句话中文简介（建议 20~45 字）
  *   tags        string[] 搜索关键词（小写，至少 2 个）
  *   platforms   string[] 支持平台：Windows / macOS / Linux / Web
- *   license     string   SPDX 许可证标识，例如 MIT、Apache-2.0、GPL-3.0
+ *   license     string   许可证标识或简要说明，多种许可并存时注明范围
  *   website     string   官网地址（https，不含国内镜像）
  *   repository  string   官方源码仓库地址（https）
  *
- * 新增 / 修改软件只需编辑数组中的一条记录，无需改动 HTML 或 JS。
+ * 增删软件只需编辑下方数组，分类和总数由页面自动统计。
  * 修改后可运行 `node test/data.test.js` 和 `node test/filter.test.js` 自检。
  */
 window.SOFTWARE_DATA = [
-  /* ==================== 学习与论文（8 款） ==================== */
+  /* ==================== 学习与论文 ==================== */
   {
     name: "Zotero",
     category: "学习与论文",
@@ -98,7 +97,7 @@ window.SOFTWARE_DATA = [
     repository: "https://github.com/xournalpp/xournalpp"
   },
 
-  /* ==================== 编程与实验（8 款） ==================== */
+  /* ==================== 编程与实验 ==================== */
   {
     name: "Git",
     category: "编程与实验",
@@ -122,10 +121,10 @@ window.SOFTWARE_DATA = [
   {
     name: "Visual Studio Code",
     category: "编程与实验",
-    description: "开源核心的代码编辑器，插件生态丰富，支持几乎所有主流编程语言。",
+    description: "支持多种语言和扩展的代码编辑器。源码采用 MIT 许可，官网发行版适用微软产品许可。",
     tags: ["编辑器", "ide", "插件", "代码"],
     platforms: ["Windows", "macOS", "Linux"],
-    license: "MIT",
+    license: "MIT（Code - OSS）",
     website: "https://code.visualstudio.com",
     repository: "https://github.com/microsoft/vscode"
   },
@@ -150,14 +149,14 @@ window.SOFTWARE_DATA = [
     repository: "https://github.com/nodejs/node"
   },
   {
-    name: "Jupyter",
+    name: "Jupyter Notebook",
     category: "编程与实验",
     description: "交互式计算笔记本，把代码、运行结果和说明文字整合在同一文档中，适合实验记录。",
     tags: ["notebook", "数据分析", "python", "实验"],
     platforms: ["Windows", "macOS", "Linux", "Web"],
     license: "BSD-3-Clause",
     website: "https://jupyter.org",
-    repository: "https://github.com/jupyter/jupyter"
+    repository: "https://github.com/jupyter/notebook"
   },
   {
     name: "Docker Engine",
@@ -180,7 +179,7 @@ window.SOFTWARE_DATA = [
     repository: "https://github.com/pytorch/pytorch"
   },
 
-  /* ==================== 设计与创作（7 款） ==================== */
+  /* ==================== 设计与创作 ==================== */
   {
     name: "GIMP",
     category: "设计与创作",
@@ -217,7 +216,7 @@ window.SOFTWARE_DATA = [
     description: "音频录制与编辑软件，支持多轨编辑、降噪、剪切和常见格式导出。",
     tags: ["音频", "录音", "剪辑", "降噪"],
     platforms: ["Windows", "macOS", "Linux"],
-    license: "GPL-2.0",
+    license: "GPL-3.0",
     website: "https://www.audacityteam.org",
     repository: "https://github.com/audacity/audacity"
   },
@@ -252,7 +251,7 @@ window.SOFTWARE_DATA = [
     repository: "https://github.com/penpot/penpot"
   },
 
-  /* ==================== 效率与生活（7 款） ==================== */
+  /* ==================== 效率与生活 ==================== */
   {
     name: "LibreOffice",
     category: "效率与生活",
@@ -271,7 +270,7 @@ window.SOFTWARE_DATA = [
     platforms: ["Windows", "macOS", "Linux"],
     license: "MPL-2.0",
     website: "https://www.thunderbird.net",
-    repository: "https://github.com/mozilla/releases-comm-central"
+    repository: "https://github.com/thunderbird/thunderbird-desktop"
   },
   {
     name: "qBittorrent",
@@ -289,14 +288,14 @@ window.SOFTWARE_DATA = [
     description: "高压缩比的文件压缩与解压工具，支持 7z、ZIP、RAR 等常见格式。",
     tags: ["压缩", "解压", "7z", "zip"],
     platforms: ["Windows", "macOS", "Linux"],
-    license: "LGPL-2.1",
+    license: "主要为 LGPL-2.1+，部分适用 BSD 或另有 unRAR 限制",
     website: "https://www.7-zip.org",
     repository: "https://github.com/ip7z/7zip"
   },
   {
     name: "LocalSend",
     category: "效率与生活",
-    description: "跨平台局域网文件传输工具，无需账号和网络，手机电脑之间快速互传文件。",
+    description: "在同一局域网内，手机和电脑可以互传文件，无需注册账号或连接互联网。",
     tags: ["传文件", "局域网", "传输", "跨平台"],
     platforms: ["Windows", "macOS", "Linux"],
     license: "Apache-2.0",
